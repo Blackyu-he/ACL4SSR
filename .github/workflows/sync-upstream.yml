@@ -1,0 +1,94 @@
+name: Sync Upstream & Build OSS Branch
+
+on:
+  schedule:
+    # Run daily at 05:00 UTC (13:00 CST), shortly after upstream's daily AutoUpdate
+    - cron: '0 5 * * *'
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-and-build-oss:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout master
+        uses: actions/checkout@v5
+        with:
+          ref: master
+          fetch-depth: 0
+
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Sync upstream ACL4SSR rules into master
+        if: github.event_name != 'push'
+        run: |
+          git remote add upstream https://github.com/ACL4SSR/ACL4SSR.git || true
+          git fetch upstream master
+          # Merge upstream rule updates while preserving our custom configs, Custom*.list, APNs, Reddit, and workflows
+          if ! git merge --no-commit --no-ff -X theirs upstream/master; then
+            git checkout --theirs .
+          fi
+          # Always keep our custom files from HEAD (master)
+          for p in \
+            .github/workflows/sync-upstream.yml \
+            Clash/config/ACL4SSR_Online_Full_NoAd.ini \
+            Clash/config/ACL4SSR_Online_Full_AdblockPlus.ini \
+            Clash/config/ACL4SSR_Online_Full_NoAuto_AiOnly.ini \
+            Clash/config/ACL4SSR_Online_MultiCountry.ini \
+            Clash/Ruleset/CustomDirect.list \
+            Clash/Ruleset/CustomAI.list \
+            Clash/Ruleset/APNs.list \
+            Clash/Ruleset/Reddit.list; do
+            if git cat-file -e "HEAD:$p" 2>/dev/null; then
+              git checkout HEAD -- "$p"
+            fi
+          done
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "[AutoSync] Merge upstream ACL4SSR rules - $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+            git push origin master
+          else
+            git merge --abort 2>/dev/null || true
+            echo "Already up to date with upstream/master."
+          fi
+
+      - name: Build and push oss mirror branch
+        run: |
+          git checkout -B oss master
+          python3 - <<'PY'
+          import pathlib
+          for fn in [
+              'Clash/config/ACL4SSR_Online_Full_AdblockPlus.ini',
+              'Clash/config/ACL4SSR_Online_Full_NoAd.ini',
+          ]:
+              p = pathlib.Path(fn)
+              if not p.exists():
+                  continue
+              txt = p.read_text(encoding='utf-8')
+              txt = txt.replace(
+                  'https://raw.githubusercontent.com/Blackyu-he/ACL4SSR/master/',
+                  'https://sub.blyu.cn/ACL4SSR/',
+              )
+              txt = txt.replace(
+                  ';clash_rule_base=https://sub.blyu.cn/ACL4SSR/Clash/GeneralClashConfig.yml',
+                  'rule_base=https://sub.blyu.cn/ACL4SSR/Clash/GeneralClashConfig.yml',
+              )
+              txt = txt.replace(
+                  ';clash_rule_base=https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/GeneralClashConfig.yml',
+                  'rule_base=https://sub.blyu.cn/ACL4SSR/Clash/GeneralClashConfig.yml',
+              )
+              p.write_text(txt, encoding='utf-8', newline='\n')
+          PY
+          git add Clash/config/ACL4SSR_Online_Full_AdblockPlus.ini Clash/config/ACL4SSR_Online_Full_NoAd.ini
+          if ! git diff --cached --quiet; then
+            git commit -m "[AutoOSS] Sync oss mirror branch from master"
+          fi
+          git push --force-with-lease origin oss

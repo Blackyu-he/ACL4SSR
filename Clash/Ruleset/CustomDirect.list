@@ -1,0 +1,30 @@
+# Personal Direct Rules (decoupled from upstream ChinaDomain/LocalAreaNetwork/GoogleCN)
+# Self-hosted & company domains
+DOMAIN-SUFFIX,blyu.cn
+DOMAIN-SUFFIX,blackyu.top
+DOMAIN-SUFFIX,b1ack.cn
+DOMAIN-SUFFIX,dyfchy.com
+DOMAIN-SUFFIX,developer.android.google.cn
+
+# High-frequency CN domains & domestic AI (Chrome history audit)
+DOMAIN-SUFFIX,volcengine.com
+DOMAIN-SUFFIX,jianying.com
+DOMAIN-SUFFIX,kimi.com
+DOMAIN-SUFFIX,doubao.com
+DOMAIN-SUFFIX,deepseek.com
+DOMAIN-SUFFIX,qianwen.com
+DOMAIN-SUFFIX,larkoffice.com
+DOMAIN-SUFFIX,ant.design
+DOMAIN-SUFFIX,antdigital.com
+DOMAIN-SUFFIX,aigei.com
+DOMAIN-SUFFIX,yunso.net
+DOMAIN-SUFFIX,yiche.com
+DOMAIN-SUFFIX,xiaoyunque.com
+DOMAIN-SUFFIX,xiaoji.com
+DOMAIN-SUFFIX,sinopecsales.com
+DOMAIN-SUFFIX,fit2cloud.com
+DOMAIN-SUFFIX,dji.com
+DOMAIN-SUFFIX,todesk.com
+DOMAIN-SUFFIX,shejijia.com
+DOMAIN-SUFFIX,littletuan.com
+DOMAIN-SUFFIX,douyuex.com

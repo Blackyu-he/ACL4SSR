@@ -1,0 +1,15 @@
+# Personal Overseas AI Rules (decoupled from upstream AI.list)
+DOMAIN-SUFFIX,antigravity.google
+DOMAIN-SUFFIX,antigravity.google.com
+DOMAIN-SUFFIX,labs.google
+DOMAIN-SUFFIX,labs.google.com
+DOMAIN,flow.google.com
+DOMAIN,playground.google
+DOMAIN-SUFFIX,muse.ai
+DOMAIN-SUFFIX,opencode.ai
+DOMAIN-SUFFIX,openrouter.ai
+DOMAIN-SUFFIX,z.ai
+DOMAIN-SUFFIX,typesafe.ai
+DOMAIN-SUFFIX,chatcut.io
+DOMAIN-SUFFIX,klingai.com
+DOMAIN-SUFFIX,devin.ai
