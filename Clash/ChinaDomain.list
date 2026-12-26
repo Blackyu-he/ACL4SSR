@@ -1,10 +1,5 @@
 # 直连列表
 
-# Blackyu
-DOMAIN-SUFFIX,blyu.cn
-DOMAIN-SUFFIX,blackyu.top
-DOMAIN-SUFFIX,b1ack.cn
-
 # MyList
 DOMAIN-SUFFIX,13th.tech
 DOMAIN-SUFFIX,423down.com
@@ -389,6 +384,7 @@ DOMAIN,dota2.wmsj.cn
 DOMAIN,wmsjsteam.com
 DOMAIN,dl.steam.clngaa.com
 DOMAIN,dl.steam.ksyna.com
+DOMAIN,gstore.val.manlaxy.com
 DOMAIN,st.dl.bscstorage.net
 DOMAIN,st.dl.eccdnx.com
 DOMAIN,st.dl.pinyuncloud.com
@@ -399,6 +395,7 @@ DOMAIN,steamstatic.com.8686c.com
 
 # Tencent
 DOMAIN-SUFFIX,foxmail.com
+DOMAIN-SUFFIX,gcloudsvcs.com
 DOMAIN-SUFFIX,gtimg.com
 DOMAIN-SUFFIX,idqqimg.com
 DOMAIN-SUFFIX,igamecj.com
@@ -729,25 +726,9 @@ DOMAIN-SUFFIX,zhongsou.com
 DOMAIN-SUFFIX,zhuihd.com
 DOMAIN-SUFFIX,cmbchina.com
 DOMAIN-SUFFIX,95516.com
-# Custom CN domains & domestic AI (Chrome history audit)
-DOMAIN-SUFFIX,volcengine.com
-DOMAIN-SUFFIX,jianying.com
-DOMAIN-SUFFIX,kimi.com
-DOMAIN-SUFFIX,doubao.com
-DOMAIN-SUFFIX,deepseek.com
-DOMAIN-SUFFIX,qianwen.com
-DOMAIN-SUFFIX,larkoffice.com
-DOMAIN-SUFFIX,ant.design
-DOMAIN-SUFFIX,antdigital.com
-DOMAIN-SUFFIX,aigei.com
-DOMAIN-SUFFIX,yunso.net
-DOMAIN-SUFFIX,yiche.com
-DOMAIN-SUFFIX,xiaoyunque.com
-DOMAIN-SUFFIX,xiaoji.com
-DOMAIN-SUFFIX,sinopecsales.com
-DOMAIN-SUFFIX,fit2cloud.com
-DOMAIN-SUFFIX,dji.com
-DOMAIN-SUFFIX,todesk.com
-DOMAIN-SUFFIX,shejijia.com
-DOMAIN-SUFFIX,littletuan.com
-DOMAIN-SUFFIX,douyuex.com
+DOMAIN,cn.download.nvidia.com
+DOMAIN-SUFFIX,made-in-china.com
+DOMAIN-SUFFIX,micstatic.com
+DOMAIN-SUFFIX,focuschina.com
+DOMAIN-SUFFIX,vemic.com
+DOMAIN-SUFFIX,trademessenger.com
